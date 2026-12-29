@@ -18,12 +18,12 @@ export function App() {
   const [selectedRole, setSelectedRole] = useState<TargetRole | null>(null);
 
   const handleDownloadCV = () => {
-    const originalTitle = document.title;
-    document.title = 'Tushar_Sharma_CV';
-    window.print();
-    setTimeout(() => {
-      document.title = originalTitle;
-    }, 1500);
+    const link = document.createElement('a');
+    link.href = '/Tushar_Sharma_CV.pdf';
+    link.download = 'Tushar_Sharma_CV.pdf';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   return (

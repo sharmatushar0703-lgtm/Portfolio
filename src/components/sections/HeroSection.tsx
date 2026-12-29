@@ -40,15 +40,15 @@ export function HeroSection({ onOpenResume, selectedRole, onSelectRole }: HeroSe
   return (
     <section
       id="about"
-      className="pt-24 sm:pt-30 lg:pt-32 pb-16 sm:pb-22 relative overflow-x-clip w-full"
+      className="pt-20 sm:pt-24 lg:pt-24 pb-12 sm:pb-18 relative overflow-x-clip w-full"
     >
       {/* Subtle 3D Constellation Background Glow */}
       <div className="absolute top-12 right-[12%] w-[460px] h-[460px] bg-cyan-500/12 blur-[140px] pointer-events-none rounded-full" />
 
       <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left Column: Identity, Headline, Summary, Role Pills, CTAs */}
-          <div className="lg:col-span-7 space-y-5 sm:space-y-6 text-left">
+          <div className="lg:col-span-7 space-y-4 sm:space-y-4.5 text-left">
             {/* Eyebrow Text Decode Reveal */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
@@ -229,7 +229,7 @@ export function HeroSection({ onOpenResume, selectedRole, onSelectRole }: HeroSe
             transition={{ duration: 0.6, delay: 0.16 }}
             className="lg:col-span-5 relative w-full flex flex-col items-center"
           >
-            <div className="relative w-full max-w-[540px] h-[270px] sm:h-[380px] lg:h-[420px] rounded-3xl border border-cyan-500/20 bg-slate-950/55 backdrop-blur-md shadow-2xl shadow-cyan-500/10 overflow-hidden">
+            <div className="relative w-full max-w-[540px] h-[250px] sm:h-[340px] lg:h-[350px] rounded-3xl border border-cyan-500/20 bg-slate-950/55 backdrop-blur-md shadow-2xl shadow-cyan-500/10 overflow-hidden">
               {/* Subtle corner HUD brackets */}
               <div className="pointer-events-none absolute top-3 left-3 w-4 h-4 border-t border-l border-cyan-400/50 rounded-tl-sm z-20" />
               <div className="pointer-events-none absolute top-3 right-3 w-4 h-4 border-t border-r border-cyan-400/50 rounded-tr-sm z-20" />
@@ -253,7 +253,7 @@ export function HeroSection({ onOpenResume, selectedRole, onSelectRole }: HeroSe
             </div>
 
             {/* Abstract Floating 3D Glass Telemetry Preview Card */}
-            <div className="w-full max-w-[460px] -mt-12 sm:-mt-16 relative z-20 px-2 sm:px-0">
+            <div className="w-full max-w-[460px] -mt-10 sm:-mt-14 relative z-20 px-1.5 sm:px-0">
               <GlassTelemetryCard />
             </div>
           </motion.div>

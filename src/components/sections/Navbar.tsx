@@ -37,29 +37,37 @@ export function Navbar({ onOpenResume }: NavbarProps) {
 
   useEffect(() => {
     const sectionIds = NAV_LINKS.map((l) => l.id);
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => Boolean(el));
 
-    if (elements.length === 0) return;
+    const updateActive = () => {
+      const scrollPos = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight;
+      const winHeight = window.innerHeight;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target?.id) {
-          setActiveSection(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: '-25% 0px -55% 0px',
-        threshold: [0.1, 0.25, 0.5, 0.75],
+      // If near the very bottom, activate Contact
+      if (scrollPos + winHeight >= docHeight - 60) {
+        setActiveSection('contact');
+        return;
       }
-    );
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+      const probeY = scrollPos + Math.min(260, winHeight * 0.35);
+      let current = sectionIds[0] ?? 'about';
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.offsetTop <= probeY) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    window.addEventListener('scroll', updateActive, { passive: true });
+    window.addEventListener('resize', updateActive, { passive: true });
+    updateActive();
+    return () => {
+      window.removeEventListener('scroll', updateActive);
+      window.removeEventListener('resize', updateActive);
+    };
   }, []);
 
   return (
@@ -77,17 +85,17 @@ export function Navbar({ onOpenResume }: NavbarProps) {
         aria-hidden="true"
       />
 
-      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 h-16 sm:h-[70px] flex items-center justify-between gap-4">
+      <div className="w-full max-w-[1600px] mx-auto px-3.5 sm:px-6 md:px-8 lg:px-12 h-15 sm:h-[68px] flex items-center justify-between gap-2 sm:gap-4">
         {/* Brand */}
-        <a href="#about" className="flex items-center gap-3 group shrink-0">
-          <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-sky-500 to-indigo-600 text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+        <a href="#about" className="flex items-center gap-2.5 sm:gap-3 group shrink-0 min-w-0">
+          <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-sky-500 to-indigo-600 text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform shrink-0">
             TS
           </div>
-          <div className="leading-tight">
-            <span className="font-extrabold text-sm sm:text-base text-white tracking-tight block">
+          <div className="leading-tight min-w-0">
+            <span className="font-extrabold text-sm sm:text-base text-white tracking-tight block truncate">
               {PERSONAL_INFO.name}
             </span>
-            <span className="text-[9.5px] sm:text-[10px] text-cyan-400 font-mono uppercase tracking-widest block">
+            <span className="text-[9px] sm:text-[10px] text-cyan-400 font-mono uppercase tracking-widest block truncate">
               CRM • Analytics • MIS
             </span>
           </div>

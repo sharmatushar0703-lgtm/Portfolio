@@ -147,18 +147,18 @@ export function ContactSection() {
                 </a>
 
                 {/* 2. Email */}
-                <div className="flex items-center justify-between p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition-colors">
-                  <div className="flex items-center gap-3.5 min-w-0">
+                <div className="flex items-center justify-between gap-2 p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition-colors">
+                  <div className="flex items-center gap-3 min-w-0 flex-1">
                     <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-400 shrink-0">
                       <Mail className="h-4 w-4" />
                     </div>
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1">
                       <p className="text-[10px] text-slate-400 font-mono uppercase tracking-wider font-semibold">
                         Email Address
                       </p>
                       <a
                         href={`mailto:${PERSONAL_INFO.email}`}
-                        className="font-bold text-slate-100 text-xs sm:text-sm mt-0.5 hover:text-cyan-400 transition-colors block truncate"
+                        className="font-bold text-slate-100 text-[12px] sm:text-[13px] mt-0.5 hover:text-cyan-400 transition-colors block break-all sm:break-normal leading-snug"
                       >
                         {PERSONAL_INFO.email}
                       </a>
@@ -167,7 +167,7 @@ export function ContactSection() {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors shrink-0 ml-2 cursor-pointer"
+                    className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors shrink-0 cursor-pointer"
                     title="Copy Email"
                     aria-label="Copy email address"
                   >
@@ -205,17 +205,17 @@ export function ContactSection() {
                   href={PERSONAL_INFO.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-indigo-500/40 transition-all group"
+                  className="flex items-center justify-between gap-2 p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-indigo-500/40 transition-all group"
                 >
-                  <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="flex items-center gap-3 min-w-0 flex-1">
                     <div className="p-2.5 rounded-xl bg-indigo-500/10 text-indigo-400 shrink-0 group-hover:scale-110 transition-transform">
                       <Linkedin className="h-4 w-4" />
                     </div>
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1">
                       <p className="text-[10px] text-slate-400 font-mono uppercase tracking-wider font-semibold">
                         LinkedIn
                       </p>
-                      <p className="font-bold text-slate-100 text-xs sm:text-sm mt-0.5 truncate">
+                      <p className="font-bold text-slate-100 text-[12px] sm:text-[13px] mt-0.5 break-all sm:break-words leading-snug">
                         {PERSONAL_INFO.linkedinHandle}
                       </p>
                     </div>
@@ -228,17 +228,17 @@ export function ContactSection() {
                   href={PERSONAL_INFO.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 transition-all group"
+                  className="flex items-center justify-between gap-2 p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 transition-all group"
                 >
-                  <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="flex items-center gap-3 min-w-0 flex-1">
                     <div className="p-2.5 rounded-xl bg-slate-800 text-slate-200 shrink-0 group-hover:scale-110 transition-transform">
                       <Github className="h-4 w-4" />
                     </div>
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1">
                       <p className="text-[10px] text-slate-400 font-mono uppercase tracking-wider font-semibold">
                         GitHub
                       </p>
-                      <p className="font-bold text-slate-100 text-xs sm:text-sm mt-0.5 truncate">
+                      <p className="font-bold text-slate-100 text-[12px] sm:text-[13px] mt-0.5 break-all sm:break-words leading-snug">
                         {PERSONAL_INFO.githubHandle}
                       </p>
                     </div>
@@ -335,7 +335,7 @@ export function ContactSection() {
                           <p className="text-xs font-bold text-slate-200 group-hover:text-white transition-colors">
                             {opt.title}
                           </p>
-                          <p className="text-[11px] text-slate-400 mt-1 leading-snug line-clamp-2">
+                          <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
                             {opt.desc}
                           </p>
                         </div>

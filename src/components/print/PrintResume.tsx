@@ -69,15 +69,14 @@ export function PrintResume({ mode = 'print', pageNumber }: PrintResumeProps) {
           {PERSONAL_INFO.headline}
         </p>
 
-        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 mt-2.5 text-[10.5px] sm:text-[11px] text-slate-700">
+        <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 mt-2.5 text-[10.5px] sm:text-[11px] text-slate-700">
           <a
             href={`mailto:${PERSONAL_INFO.email}`}
             className="inline-flex items-center gap-1 hover:text-[#1e3a8a] transition-colors"
           >
             <Mail className="w-3 h-3 text-slate-800 shrink-0" />
-            <span>{PERSONAL_INFO.email}</span>
+            <span className="break-all sm:break-normal">{PERSONAL_INFO.email}</span>
           </a>
-          <span className="text-slate-400">•</span>
           <a
             href={PERSONAL_INFO.telHref}
             className="inline-flex items-center gap-1 hover:text-[#1e3a8a] transition-colors"
@@ -85,12 +84,10 @@ export function PrintResume({ mode = 'print', pageNumber }: PrintResumeProps) {
             <Phone className="w-3 h-3 text-slate-800 shrink-0" />
             <span>{PERSONAL_INFO.phone}</span>
           </a>
-          <span className="text-slate-400">•</span>
           <span className="inline-flex items-center gap-1">
             <MapPin className="w-3 h-3 text-slate-800 shrink-0" />
             <span>{PERSONAL_INFO.location}</span>
           </span>
-          <span className="text-slate-400">•</span>
           <a
             href={PERSONAL_INFO.linkedin}
             target="_blank"
@@ -100,7 +97,6 @@ export function PrintResume({ mode = 'print', pageNumber }: PrintResumeProps) {
             <Linkedin className="w-3 h-3 text-[#0a66c2] shrink-0" />
             <span>LinkedIn</span>
           </a>
-          <span className="text-slate-400">•</span>
           <a
             href={PERSONAL_INFO.github}
             target="_blank"

@@ -49,8 +49,8 @@ export function HeroSection({ onOpenResume, selectedRole, onSelectRole }: HeroSe
         aria-hidden="true"
       />
 
-      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-8 md:px-12 lg:px-16 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center">
           {/* Left Column: Identity, Headline, Summary, Role Pills, CTAs */}
           <div className="lg:col-span-7 space-y-4 sm:space-y-4.5 text-left">
             {/* Eyebrow Text Decode Reveal */}
@@ -233,7 +233,7 @@ export function HeroSection({ onOpenResume, selectedRole, onSelectRole }: HeroSe
             transition={{ duration: 0.6, delay: 0.16 }}
             className="lg:col-span-5 relative w-full flex flex-col items-center"
           >
-            <div className="relative w-full max-w-[540px] h-[250px] sm:h-[340px] lg:h-[350px] rounded-3xl border border-cyan-500/20 bg-slate-950/80 shadow-2xl shadow-cyan-500/10 overflow-hidden">
+            <div className="relative w-full h-[260px] sm:h-[340px] lg:h-[360px] xl:h-[390px] rounded-3xl border border-cyan-500/20 bg-slate-950/80 shadow-2xl shadow-cyan-500/10 overflow-hidden">
               {/* Subtle corner HUD brackets */}
               <div className="pointer-events-none absolute top-3 left-3 w-4 h-4 border-t border-l border-cyan-400/50 rounded-tl-sm z-20" />
               <div className="pointer-events-none absolute top-3 right-3 w-4 h-4 border-t border-r border-cyan-400/50 rounded-tr-sm z-20" />
@@ -257,7 +257,7 @@ export function HeroSection({ onOpenResume, selectedRole, onSelectRole }: HeroSe
             </div>
 
             {/* Abstract Floating 3D Glass Telemetry Preview Card */}
-            <div className="w-full max-w-[460px] -mt-10 sm:-mt-14 relative z-20 px-1.5 sm:px-0">
+            <div className="w-full -mt-10 sm:-mt-14 relative z-20 px-2 sm:px-4">
               <GlassTelemetryCard />
             </div>
           </motion.div>

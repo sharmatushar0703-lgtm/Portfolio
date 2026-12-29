@@ -84,7 +84,7 @@ export function ContactSection() {
         aria-hidden="true"
       />
 
-      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 md:px-8 space-y-12 sm:space-y-14 relative z-10">
+      <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-8 md:px-12 lg:px-16 space-y-12 sm:space-y-14 relative z-10">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}

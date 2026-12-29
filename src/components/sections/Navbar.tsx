@@ -85,7 +85,7 @@ export function Navbar({ onOpenResume }: NavbarProps) {
         aria-hidden="true"
       />
 
-      <div className="w-full max-w-[1600px] mx-auto px-3.5 sm:px-6 md:px-8 lg:px-12 h-15 sm:h-[68px] flex items-center justify-between gap-2 sm:gap-4">
+      <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-8 md:px-12 lg:px-16 h-15 sm:h-[68px] flex items-center justify-between gap-2 sm:gap-4">
         {/* Brand */}
         <a href="#about" className="flex items-center gap-2.5 sm:gap-3 group shrink-0 min-w-0">
           <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-sky-500 to-indigo-600 text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform shrink-0">

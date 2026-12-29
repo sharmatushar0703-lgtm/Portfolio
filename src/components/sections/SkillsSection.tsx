@@ -1,71 +1,216 @@
-import React from 'react';
-import { Sparkles, BarChart3, Users, PieChart, Cpu } from 'lucide-react';
-import { SKILL_CATEGORIES } from '@/data/portfolioData';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Sparkles, BarChart3, Users, PieChart, Cpu, X } from 'lucide-react';
+import {
+  SKILL_CATEGORIES,
+  ROLE_SKILL_MAP,
+  type SkillCategory,
+  type TargetRole,
+} from '@/data/portfolioData';
 import { Card3D } from '@/components/ui/Card3D';
 
-const categoryIcons: Record<string, React.ReactNode> = {
-  'Data Analytics & MIS': <BarChart3 className="h-5 w-5 sm:h-6 sm:w-6" />,
-  'CRM & Operations': <Users className="h-5 w-5 sm:h-6 sm:w-6" />,
-  'Reporting & Strategy': <PieChart className="h-5 w-5 sm:h-6 sm:w-6" />,
-  'Technology & Tools': <Cpu className="h-5 w-5 sm:h-6 sm:w-6" />,
+interface SkillsSectionProps {
+  selectedRole: TargetRole | null;
+  onClearRole: () => void;
+}
+
+type FilterKey = 'all' | SkillCategory['id'];
+
+const FILTER_TABS: { id: FilterKey; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'analytics', label: 'Analytics & MIS' },
+  { id: 'crm', label: 'CRM & Ops' },
+  { id: 'reporting', label: 'Reporting' },
+  { id: 'tools', label: 'Tools' },
+];
+
+const categoryIcons: Record<SkillCategory['id'], React.ReactNode> = {
+  analytics: <BarChart3 className="h-5 w-5 sm:h-6 sm:w-6" />,
+  crm: <Users className="h-5 w-5 sm:h-6 sm:w-6" />,
+  reporting: <PieChart className="h-5 w-5 sm:h-6 sm:w-6" />,
+  tools: <Cpu className="h-5 w-5 sm:h-6 sm:w-6" />,
 };
 
-export function SkillsSection() {
-  return (
-    <section id="skills" className="py-24 sm:py-32 relative border-t border-slate-800/80 w-full overflow-hidden">
-      {/* Dynamic Wide Ambient Glows */}
-      <div className="absolute top-1/2 left-1/4 w-[500px] h-[300px] bg-cyan-500/10 blur-[150px] pointer-events-none rounded-full" />
-      <div className="absolute bottom-10 right-1/4 w-[400px] h-[250px] bg-indigo-500/10 blur-[150px] pointer-events-none rounded-full" />
+export function SkillsSection({ selectedRole, onClearRole }: SkillsSectionProps) {
+  const [activeFilter, setActiveFilter] = useState<FilterKey>('all');
 
-      <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 space-y-12 sm:space-y-16 relative z-10">
+  const highlightedSkills = selectedRole ? new Set(ROLE_SKILL_MAP[selectedRole]) : null;
+  const visibleCategories =
+    activeFilter === 'all'
+      ? SKILL_CATEGORIES
+      : SKILL_CATEGORIES.filter((cat) => cat.id === activeFilter);
+
+  return (
+    <section
+      id="skills"
+      className="py-20 sm:py-28 relative border-t border-slate-800/80 w-full overflow-x-clip"
+    >
+      {/* Ambient Glows */}
+      <div className="absolute top-1/2 left-1/4 w-[500px] h-[300px] bg-cyan-500/8 blur-[150px] pointer-events-none rounded-full" />
+      <div className="absolute bottom-10 right-1/4 w-[420px] h-[250px] bg-indigo-500/8 blur-[150px] pointer-events-none rounded-full" />
+
+      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 space-y-10 sm:space-y-12 relative z-10">
         {/* Header */}
-        <div className="text-center max-w-4xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-400 text-xs font-bold uppercase tracking-wider font-mono">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.5 }}
+          className="text-center max-w-3xl mx-auto space-y-3"
+        >
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs font-bold uppercase tracking-wider font-mono">
             <Sparkles className="h-3.5 w-3.5" />
-            <span>Expertise Matrix</span>
+            <span>Core Competencies</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight">
-            Core Technical & Analytical Capabilities
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+            Technical Skills &amp; Capabilities
           </h2>
           <p className="text-sm sm:text-base text-slate-400 max-w-2xl mx-auto">
-            Engineered domain competencies across high-volume data cleansing, CRM pipelines, executive scorecards, and web dashboard platforms.
+            Structured domain expertise across operational analytics, CRM lifecycle governance, executive reporting, and analytical reporting tools.
           </p>
-        </div>
+        </motion.div>
 
-        {/* 4-Card Fluid Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 w-full">
-          {SKILL_CATEGORIES.map((category) => (
-            <Card3D
-              key={category.title}
-              glowColor={`${category.color}35`}
-              className="space-y-4"
-            >
-              <div className="space-y-4">
-                <div
-                  className="h-11 w-11 sm:h-12 sm:w-12 rounded-2xl flex items-center justify-center shadow-lg"
-                  style={{ backgroundColor: `${category.color}20`, color: category.color, border: `1px solid ${category.color}40` }}
+        {/* Interactive Category Filter Tabs with layoutId */}
+        <div className="flex flex-col items-center gap-3">
+          <div
+            role="tablist"
+            aria-label="Filter skill categories"
+            className="inline-flex flex-wrap items-center justify-center gap-1 p-1.5 rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-md"
+          >
+            {FILTER_TABS.map((tab) => {
+              const isActive = activeFilter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  role="tab"
+                  type="button"
+                  aria-selected={isActive}
+                  onClick={() => setActiveFilter(tab.id)}
+                  className={`relative px-3.5 sm:px-5 py-2 rounded-xl text-xs font-mono font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                    isActive ? 'text-slate-950 font-bold' : 'text-slate-300 hover:text-white'
+                  }`}
                 >
-                  {categoryIcons[category.title] || <Sparkles className="h-5 w-5" />}
-                </div>
+                  {isActive && (
+                    <motion.span
+                      layoutId="skills-filter-pill"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 rounded-xl bg-gradient-to-r from-cyan-400 to-sky-400 shadow-lg shadow-cyan-500/25"
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
 
-                <h3 className="text-base sm:text-lg font-bold text-white">
-                  {category.title}
-                </h3>
-
-                <div className="flex flex-wrap gap-1.5">
-                  {category.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-900/90 text-slate-300 border border-slate-800 hover:border-cyan-500/40 hover:text-white transition-colors"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </Card3D>
-          ))}
+          {/* Active Target Role Filter Indicator */}
+          <AnimatePresence>
+            {selectedRole && (
+              <motion.div
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/12 border border-cyan-500/35 text-xs font-mono text-cyan-200"
+              >
+                <span>
+                  Highlighting skills for <strong className="text-white">{selectedRole}</strong>
+                </span>
+                <button
+                  type="button"
+                  onClick={onClearRole}
+                  className="p-0.5 rounded-full hover:bg-cyan-500/20 text-cyan-300 hover:text-white transition-colors cursor-pointer"
+                  aria-label="Clear role highlight"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
+
+        {/* Skills Bento Grid */}
+        <motion.div
+          layout
+          className={`grid gap-4 sm:gap-6 w-full ${
+            visibleCategories.length === 1
+              ? 'grid-cols-1 max-w-2xl mx-auto'
+              : 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-4'
+          }`}
+        >
+          <AnimatePresence mode="popLayout">
+            {visibleCategories.map((category) => {
+              const hasMatch =
+                highlightedSkills === null ||
+                category.skills.some((s) => highlightedSkills.has(s));
+
+              return (
+                <motion.div
+                  layout
+                  key={category.id}
+                  initial={{ opacity: 0, scale: 0.94 }}
+                  animate={{ opacity: hasMatch ? 1 : 0.45, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.94 }}
+                  transition={{ duration: 0.28 }}
+                  className="h-full"
+                >
+                  <Card3D
+                    glowColor={`${category.color}38`}
+                    fullHeight
+                    maxTilt={6}
+                    className={`space-y-4 ${
+                      highlightedSkills && hasMatch
+                        ? '!border-cyan-500/35'
+                        : ''
+                    }`}
+                  >
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between gap-3">
+                        <div
+                          className="h-11 w-11 sm:h-12 sm:w-12 rounded-2xl flex items-center justify-center shadow-lg shrink-0"
+                          style={{
+                            backgroundColor: `${category.color}1f`,
+                            color: category.color,
+                            border: `1px solid ${category.color}45`,
+                          }}
+                        >
+                          {categoryIcons[category.id]}
+                        </div>
+                        <span className="text-[10px] font-mono text-slate-400 px-2.5 py-1 rounded-full bg-slate-900/90 border border-slate-800">
+                          {category.skills.length} skills
+                        </span>
+                      </div>
+
+                      <h3 className="text-base sm:text-lg font-bold text-white">
+                        {category.title}
+                      </h3>
+
+                      <div className="flex flex-wrap gap-1.5">
+                        {category.skills.map((skill) => {
+                          const isHighlighted = highlightedSkills?.has(skill);
+                          const isDimmed = highlightedSkills !== null && !isHighlighted;
+                          return (
+                            <span
+                              key={skill}
+                              className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition-all duration-300 ${
+                                isHighlighted
+                                  ? 'bg-cyan-500/20 text-cyan-100 border-cyan-400 shadow-[0_0_12px_rgba(6,182,212,0.3)]'
+                                  : isDimmed
+                                    ? 'bg-slate-900/40 text-slate-500 border-slate-800/60'
+                                    : 'bg-slate-900/90 text-slate-300 border-slate-800 hover:border-cyan-500/40 hover:text-white'
+                              }`}
+                            >
+                              {skill}
+                            </span>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </Card3D>
+                </motion.div>
+              );
+            })}
+          </AnimatePresence>
+        </motion.div>
       </div>
     </section>
   );

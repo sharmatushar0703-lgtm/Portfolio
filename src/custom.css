@@ -1,5 +1,5 @@
 /* ============================================================================
-   CUSTOM 3D & THEME UTILITIES
+   CUSTOM 3D, GLASSMORPHIC & MOTION UTILITIES
    ============================================================================ */
 .perspective-1000 {
   perspective: 1000px;
@@ -18,32 +18,161 @@
 }
 
 .glass-card {
-  background: rgba(15, 23, 42, 0.72);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(
+    145deg,
+    rgba(15, 23, 42, 0.72) 0%,
+    rgba(7, 13, 28, 0.78) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+    0 18px 40px -20px rgba(0, 0, 0, 0.65);
+  transition: border-color 0.25s ease, box-shadow 0.3s ease;
 }
 
 .glass-card:hover {
-  border-color: rgba(56, 189, 248, 0.4);
-  box-shadow: 0 20px 40px -15px rgba(14, 165, 233, 0.2);
+  border-color: rgba(6, 182, 212, 0.38);
+  box-shadow:
+    inset 0 1px 0 0 rgba(6, 182, 212, 0.12),
+    0 24px 48px -20px rgba(6, 182, 212, 0.18);
 }
 
-.glow-mesh {
-  background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.14) 0%, transparent 60%);
+/* Perspective Horizon Grid */
+.horizon-grid {
+  background-image:
+    linear-gradient(to right, rgba(6, 182, 212, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 182, 212, 0.09) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: perspective(650px) rotateX(68deg);
+  transform-origin: center top;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.25) 55%, transparent 95%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.25) 55%, transparent 95%);
 }
 
-.glow-purple {
-  background: radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.14) 0%, transparent 60%);
+/* Subtle Film Grain Texture */
+.ambient-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* Animated Conic-Gradient Border Gleam */
+@keyframes conic-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.conic-gleam-wrapper {
+  position: relative;
+  border-radius: 0.85rem;
+  padding: 1.5px;
+  overflow: hidden;
+  display: inline-flex;
+}
+
+.conic-gleam-ring {
+  position: absolute;
+  inset: -140%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 245deg,
+    rgba(6, 182, 212, 0.95) 295deg,
+    rgba(56, 189, 248, 1) 330deg,
+    transparent 360deg
+  );
+  animation: conic-spin 3.8s linear infinite;
+  pointer-events: none;
+}
+
+/* Subtle Holographic Sheen Sweep for Certification Cards */
+.holo-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.holo-sheen::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -130%;
+  width: 75%;
+  height: 200%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(6, 182, 212, 0.0) 32%,
+    rgba(56, 189, 248, 0.16) 46%,
+    rgba(165, 243, 252, 0.22) 50%,
+    rgba(129, 140, 248, 0.14) 55%,
+    transparent 70%
+  );
+  transform: skewX(-18deg);
+  transition: left 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.holo-sheen:hover::after {
+  left: 145%;
+}
+
+/* Subtle Drift Animation for Isometric Glass Layers */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(45deg) skew(-14deg, -14deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(45deg) skew(-14deg, -14deg);
+  }
+}
+
+.iso-float {
+  animation: float-slow 12s ease-in-out infinite;
+}
+
+.iso-float-delayed {
+  animation: float-slow 15s ease-in-out infinite;
+  animation-delay: -5s;
+}
+
+/* Sparkline Traveling Glow */
+@keyframes dash-flow {
+  0% {
+    stroke-dashoffset: 240;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.pipeline-flow-line {
+  stroke-dasharray: 18 12;
+  animation: dash-flow 3.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conic-gleam-ring,
+  .iso-float,
+  .iso-float-delayed,
+  .pipeline-flow-line {
+    animation: none !important;
+  }
+  .holo-sheen::after {
+    transition: none !important;
+  }
 }
 
 /* ============================================================================
-   EXECUTIVE ATS 2-PAGE PRINT STYLESHEET
-   Clean, high-contrast, structured A4 paper output for Print Resume
+   EXECUTIVE ATS 2-PAGE PDF / PRINT STYLESHEET
+   Clean, high-contrast, structured A4 output for Tushar_Sharma_CV.pdf
    ============================================================================ */
 @media print {
   @page {
-    margin: 8mm 10mm 8mm 10mm;
+    margin: 10mm 12mm 10mm 12mm;
     size: A4 portrait;
   }
 
@@ -52,8 +181,8 @@
     background: #ffffff !important;
     color: #0f172a !important;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-    font-size: 10.5pt !important;
-    line-height: 1.35 !important;
+    font-size: 9.5pt !important;
+    line-height: 1.4 !important;
     margin: 0 !important;
     padding: 0 !important;
     -webkit-print-color-adjust: exact !important;
@@ -63,9 +192,9 @@
   /* Completely hide all screen-only UI */
   .screen-only,
   .print\:hidden,
-  header,
-  footer,
-  nav,
+  header.screen-only,
+  footer.screen-only,
+  nav.screen-only,
   canvas,
   button,
   .no-print,
@@ -87,12 +216,11 @@
 
   .print-page {
     width: 100% !important;
-    min-height: 278mm !important;
-    max-height: 280mm !important;
+    min-height: 274mm !important;
     box-sizing: border-box !important;
     display: flex !important;
     flex-direction: column !important;
-    justify-content: space-between !important;
+    justify-content: flex-start !important;
     page-break-inside: avoid !important;
   }
 

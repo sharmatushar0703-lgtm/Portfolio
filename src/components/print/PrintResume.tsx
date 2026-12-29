@@ -1,27 +1,30 @@
 import React from 'react';
 import {
-  Phone,
   Mail,
+  Phone,
   MapPin,
   Linkedin,
   Github,
-  Award,
-  GraduationCap,
+  UserRound,
+  TrendingUp,
   Briefcase,
-  Layers,
-  Sparkles,
-  BarChart3,
+  ArrowRight,
   CheckCircle2,
-  Calendar,
-  ExternalLink
+  BarChart3,
+  Settings,
+  PieChart,
+  Code2,
+  GraduationCap,
+  Award,
 } from 'lucide-react';
 import {
   PERSONAL_INFO,
   EXPERIENCES,
-  PROJECTS,
   SKILL_CATEGORIES,
   EDUCATION,
   CERTIFICATIONS,
+  TARGET_ROLES,
+  type SkillCategory,
 } from '@/data/portfolioData';
 
 interface PrintResumeProps {
@@ -29,364 +32,366 @@ interface PrintResumeProps {
   pageNumber?: 1 | 2;
 }
 
+const skillIcons: Record<SkillCategory['id'], React.ReactNode> = {
+  analytics: <BarChart3 className="w-3.5 h-3.5 text-[#1d4ed8] shrink-0" />,
+  crm: <Settings className="w-3.5 h-3.5 text-[#1d4ed8] shrink-0" />,
+  reporting: <PieChart className="w-3.5 h-3.5 text-[#1d4ed8] shrink-0" />,
+  tools: <Code2 className="w-3.5 h-3.5 text-[#1d4ed8] shrink-0" />,
+};
+
 export function PrintResume({ mode = 'print', pageNumber }: PrintResumeProps) {
+  const isPrint = mode === 'print';
   const parulExp = EXPERIENCES.find((e) => e.company.includes('Parul')) || EXPERIENCES[0];
   const sofconExp = EXPERIENCES.find((e) => e.company.includes('Sofcon')) || EXPERIENCES[1];
 
-  const isPreview = mode === 'preview';
-
-  // Reusable Executive Header
-  const renderHeader = (page: number) => (
-    <header className="border-b-2 border-slate-900 pb-3 mb-3 relative">
-      {/* Top Gradient Line for Executive Polish */}
-      <div className="h-2 mb-2.5 w-full bg-gradient-to-r from-sky-600 via-blue-700 to-slate-900 rounded-full" />
-
-      <div className="flex justify-between items-start">
-        <div>
-          <div className="flex items-center gap-2 sm:gap-3">
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-950 uppercase leading-none">
-              {PERSONAL_INFO.name}
-            </h1>
-            <span className="text-[11px] px-2 py-0.5 font-mono font-bold bg-sky-100 text-sky-900 border border-sky-300 rounded-xs uppercase">
-              Executive Profile
-            </span>
-          </div>
-          <p className="text-xs sm:text-sm font-bold text-sky-800 tracking-wide uppercase mt-1">
-            {PERSONAL_INFO.headline}
-          </p>
-        </div>
-
-        <div className="text-right">
-          <span className="inline-block text-xs px-2.5 py-1 font-mono font-bold bg-slate-100 text-slate-700 rounded border border-slate-300">
-            Page {page} of 2
-          </span>
-          <p className="text-[11px] font-mono text-slate-500 mt-0.5">
-            Curriculum Vitae
-          </p>
-        </div>
-      </div>
-
-      {/* Structured Contact Details Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-2.5 mt-2.5 text-xs border-t border-slate-200 text-slate-800">
-        <div className="flex items-center gap-1.5">
-          <Phone className="w-3.5 h-3.5 text-sky-700 shrink-0" />
-          <span className="font-semibold text-slate-900 truncate">{PERSONAL_INFO.phone}</span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <Mail className="w-3.5 h-3.5 text-sky-700 shrink-0" />
-          <span className="font-semibold text-slate-900 truncate">{PERSONAL_INFO.email}</span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <MapPin className="w-3.5 h-3.5 text-sky-700 shrink-0" />
-          <span className="font-semibold text-slate-900 truncate">Vadodara, Gujarat</span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <Linkedin className="w-3.5 h-3.5 text-sky-700 shrink-0" />
-          <span className="font-semibold text-slate-900 truncate">linkedin.com/in/sharmatushar0703</span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <Github className="w-3.5 h-3.5 text-sky-700 shrink-0" />
-          <span className="font-semibold text-slate-900 truncate">github.com/sharmatushar0703</span>
-        </div>
-      </div>
-    </header>
+  const renderSectionHeading = (icon: React.ReactNode, title: string) => (
+    <div className="flex items-center gap-2 pb-1.5 mb-2.5 border-b-2 border-slate-900">
+      {icon}
+      <h2 className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.06em] text-slate-950">
+        {title}
+      </h2>
+    </div>
   );
 
-  // Render Page 1 Content
+  // Page 1 — Exact replica of uploaded CV Page 1
   const renderPage1 = () => (
-    <div className={`resume-page-content ${mode === 'print' ? 'print-page page-1' : ''} flex flex-col justify-start`}>
-      {renderHeader(1)}
-
-      {/* 4-Card Executive Metrics Ribbon (High Impact Eye-Catcher) */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 mb-3.5 avoid-break">
-        <div className="bg-gradient-to-br from-sky-50 to-blue-50/60 p-2.5 rounded-lg border border-sky-200 text-center">
-          <span className="block text-lg sm:text-xl font-black text-sky-900 leading-tight">5+ Years</span>
-          <span className="block text-[10px] sm:text-xs font-bold text-slate-700 uppercase tracking-wider mt-0.5">Professional Experience</span>
-          <span className="block text-[10px] text-slate-500 font-mono">Since Sep 2019</span>
-        </div>
-        <div className="bg-gradient-to-br from-sky-50 to-blue-50/60 p-2.5 rounded-lg border border-sky-200 text-center">
-          <span className="block text-lg sm:text-xl font-black text-sky-900 leading-tight">3+ Years</span>
-          <span className="block text-[10px] sm:text-xs font-bold text-slate-700 uppercase tracking-wider mt-0.5">Parul University</span>
-          <span className="block text-[10px] text-slate-500 font-mono">System Executive</span>
-        </div>
-        <div className="bg-gradient-to-br from-sky-50 to-blue-50/60 p-2.5 rounded-lg border border-sky-200 text-center">
-          <span className="block text-lg sm:text-xl font-black text-sky-900 leading-tight">150K+</span>
-          <span className="block text-[10px] sm:text-xs font-bold text-slate-700 uppercase tracking-wider mt-0.5">Records Reconciled</span>
-          <span className="block text-[10px] text-slate-500 font-mono">Zero Discrepancy</span>
-        </div>
-        <div className="bg-gradient-to-br from-sky-50 to-blue-50/60 p-2.5 rounded-lg border border-sky-200 text-center">
-          <span className="block text-lg sm:text-xl font-black text-sky-900 leading-tight">99.8%</span>
-          <span className="block text-[10px] sm:text-xs font-bold text-slate-700 uppercase tracking-wider mt-0.5">Reporting Accuracy</span>
-          <span className="block text-[10px] text-slate-500 font-mono">Audit & SOP Verified</span>
-        </div>
-      </div>
-
-      {/* Executive Professional Profile */}
-      <section className="mb-3.5 avoid-break">
-        <div className="flex items-center gap-2 border-b border-slate-300 pb-1 mb-1.5">
-          <div className="w-2 h-4 bg-sky-700 rounded-xs" />
-          <h2 className="text-xs sm:text-sm font-black uppercase tracking-wider text-slate-950">
-            Executive Professional Profile
-          </h2>
-          <span className="text-xs font-mono text-slate-500 ml-auto">Operations & Analytics Leadership</span>
-        </div>
-        <p className="text-xs sm:text-[13px] leading-relaxed text-slate-800 text-justify">
-          Accomplished <strong>System Executive</strong> with <strong>3+ years at Parul University</strong> and 5+ years of total professional operations background starting in 2019. Proven track record in orchestrating high-volume <strong>CRM ecosystems, operational data analytics, admissions pipelines, and executive MIS architectures</strong>. Specialized in translating multi-source operational data into structured business logic, executive dashboards, and real-time scorecards. Demonstrated mastery in maintaining high-volume data integrity across <strong>150K+ operational records with 99.8% reporting accuracy</strong>, executing automated deduplication mechanisms, eliminating manual spreadsheet bottlenecks, and empowering university leadership with rapid, validated decision intelligence.
+    <div
+      className={`resume-page-content ${
+        isPrint ? 'print-page page-1' : 'min-h-[268mm]'
+      } flex flex-col justify-start text-slate-900 bg-white`}
+    >
+      {/* Top Identity Header */}
+      <header className="mb-4 avoid-break">
+        <h1 className="text-2xl sm:text-[28px] font-black tracking-tight text-slate-950 leading-tight">
+          {PERSONAL_INFO.name}
+        </h1>
+        <p className="text-xs sm:text-[13px] font-bold text-[#1e3a8a] mt-0.5 leading-snug">
+          {PERSONAL_INFO.headline}
         </p>
-      </section>
 
-      {/* Core Competencies & Domain Expertise Matrix */}
-      <section className="mb-3.5 avoid-break">
-        <div className="flex items-center gap-2 border-b border-slate-300 pb-1 mb-1.5">
-          <div className="w-2 h-4 bg-sky-700 rounded-xs" />
-          <h2 className="text-xs sm:text-sm font-black uppercase tracking-wider text-slate-950">
-            Core Competencies & Strategic Domain Expertise
-          </h2>
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 mt-2.5 text-[10.5px] sm:text-[11px] text-slate-700">
+          <a
+            href={`mailto:${PERSONAL_INFO.email}`}
+            className="inline-flex items-center gap-1 hover:text-[#1e3a8a] transition-colors"
+          >
+            <Mail className="w-3 h-3 text-slate-800 shrink-0" />
+            <span>{PERSONAL_INFO.email}</span>
+          </a>
+          <span className="text-slate-400">•</span>
+          <a
+            href={PERSONAL_INFO.telHref}
+            className="inline-flex items-center gap-1 hover:text-[#1e3a8a] transition-colors"
+          >
+            <Phone className="w-3 h-3 text-slate-800 shrink-0" />
+            <span>{PERSONAL_INFO.phone}</span>
+          </a>
+          <span className="text-slate-400">•</span>
+          <span className="inline-flex items-center gap-1">
+            <MapPin className="w-3 h-3 text-slate-800 shrink-0" />
+            <span>{PERSONAL_INFO.location}</span>
+          </span>
+          <span className="text-slate-400">•</span>
+          <a
+            href={PERSONAL_INFO.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 font-medium text-slate-800 hover:text-[#1d4ed8] transition-colors"
+          >
+            <Linkedin className="w-3 h-3 text-[#0a66c2] shrink-0" />
+            <span>LinkedIn</span>
+          </a>
+          <span className="text-slate-400">•</span>
+          <a
+            href={PERSONAL_INFO.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 font-medium text-slate-800 hover:text-[#1d4ed8] transition-colors"
+          >
+            <Github className="w-3 h-3 text-slate-900 shrink-0" />
+            <span>GitHub</span>
+          </a>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
-          {SKILL_CATEGORIES.map((category) => (
-            <div key={category.title} className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-              <div className="flex items-center justify-between mb-1 pb-1 border-b border-slate-200">
-                <span className="font-black text-slate-950 text-xs sm:text-[13px] uppercase tracking-wider flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-sky-600" />
-                  {category.title}
-                </span>
-              </div>
-              <p className="text-slate-700 text-xs sm:text-[12px] leading-relaxed">
-                {category.skills.join(' • ')}
-              </p>
-            </div>
+      </header>
+
+      {/* Professional Summary */}
+      <section className="mb-4 avoid-break">
+        {renderSectionHeading(
+          <UserRound className="w-3.5 h-3.5 text-[#1d4ed8] shrink-0" />,
+          'Professional Summary'
+        )}
+
+        <p className="text-[11px] sm:text-[11.5px] leading-[1.58] text-slate-700">
+          <strong className="text-slate-950 font-semibold">System Executive</strong> with 3+ years of experience at{' '}
+          <strong className="text-slate-950 font-semibold">Parul University</strong> and overall professional experience beginning in 2019, specializing in CRM operations, operational data analytics, MIS &amp; management reporting, admissions workflows, and process optimization. Proven expertise in translating complex operational datasets into structured reporting logic, executive dashboards, and analytical reporting tools. Adept at cross-functional coordination, data validation, and process improvement to empower executive decision-making.
+        </p>
+
+        {/* Target Roles Box */}
+        <div className="mt-3 p-2.5 sm:px-3 rounded-lg bg-slate-50 border border-slate-200/90 flex flex-wrap items-center gap-1.5">
+          <span className="text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider text-[#1e3a8a] mr-1">
+            Target Roles:
+          </span>
+          {TARGET_ROLES.map((role) => (
+            <span
+              key={role}
+              className="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-800 text-[9.5px] sm:text-[10px] font-semibold leading-snug"
+            >
+              {role}
+            </span>
           ))}
         </div>
       </section>
 
-      {/* Primary Experience: Parul University */}
-      {parulExp && (
-        <section className="mb-2 avoid-break flex-1">
-          <div className="flex items-center gap-2 border-b border-slate-300 pb-1 mb-1.5">
-            <div className="w-2 h-4 bg-sky-700 rounded-xs" />
-            <h2 className="text-xs sm:text-sm font-black uppercase tracking-wider text-slate-950">
-              Professional Experience — Current Primary Role
-            </h2>
-            <span className="text-xs px-2 py-0.5 font-mono font-bold text-sky-800 ml-auto bg-sky-50 rounded border border-sky-200">
-              {parulExp.period}
-            </span>
+      {/* Career Progression & Growth Timeline */}
+      <section className="mb-4 avoid-break">
+        {renderSectionHeading(
+          <TrendingUp className="w-3.5 h-3.5 text-[#1d4ed8] shrink-0" />,
+          'Career Progression & Growth Timeline'
+        )}
+
+        <div
+          className={`flex ${
+            isPrint ? 'flex-row items-stretch' : 'flex-col sm:flex-row sm:items-stretch'
+          } gap-2 sm:gap-2.5`}
+        >
+          {/* Earlier Role */}
+          <div className="flex-1 rounded-lg bg-slate-50 border border-slate-200/90 p-3">
+            <p className="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">
+              SEP 2019 – APR 2023
+            </p>
+            <p className="text-xs sm:text-[13px] font-extrabold text-slate-950 mt-0.5">
+              Center Head
+            </p>
+            <p className="text-[10.5px] sm:text-[11px] text-slate-600 mt-0.5">
+              Sofcon India Pvt. Ltd.
+            </p>
           </div>
 
-          <div className="p-3.5 sm:p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <div className="flex justify-between items-baseline mb-1.5">
-              <div>
-                <h3 className="text-sm sm:text-base font-black text-slate-950">
-                  {parulExp.role}
-                </h3>
-                <span className="text-xs sm:text-sm font-bold text-sky-900">
-                  {parulExp.company}
-                </span>
-                <span className="text-xs text-slate-600"> — {parulExp.location}</span>
+          <div
+            className={`flex items-center justify-center shrink-0 text-slate-400 ${
+              isPrint ? '' : 'rotate-90 sm:rotate-0'
+            }`}
+            aria-hidden="true"
+          >
+            <ArrowRight className="w-4 h-4" />
+          </div>
+
+          {/* Current Role */}
+          <div className="flex-1 rounded-lg bg-slate-50 border border-slate-200/90 p-3">
+            <p className="text-[9.5px] font-bold uppercase tracking-wider text-[#1e3a8a]">
+              MAY 2023 – PRESENT
+            </p>
+            <p className="text-xs sm:text-[13px] font-extrabold text-slate-950 mt-0.5">
+              System Executive
+            </p>
+            <p className="text-[10.5px] sm:text-[11px] text-slate-600 mt-0.5">
+              Parul University (Central Contact Center)
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Professional Experience */}
+      <section className="mb-3 avoid-break flex-1">
+        {renderSectionHeading(
+          <Briefcase className="w-3.5 h-3.5 text-[#1d4ed8] shrink-0" />,
+          'Professional Experience'
+        )}
+
+        {/* Parul University */}
+        {parulExp && (
+          <div className="mb-4">
+            <div className="flex flex-wrap justify-between items-baseline gap-x-2 gap-y-0.5">
+              <div className="text-xs sm:text-[13px]">
+                <strong className="font-extrabold text-slate-950">{parulExp.company}</strong>
+                <span className="text-slate-600 font-normal"> — {parulExp.location}</span>
               </div>
-              <span className="text-xs px-2 py-0.5 font-mono font-bold bg-emerald-100 text-emerald-900 border border-emerald-300 rounded">
-                Active Appointment
+              <span className="text-[10.5px] sm:text-[11px] font-semibold text-slate-700">
+                {parulExp.period}
               </span>
             </div>
 
-            <p className="text-xs sm:text-[13px] mb-2 pl-2.5 text-slate-600 italic border-l-2 border-sky-400">
-              {parulExp.summary}
+            <div className="flex flex-wrap items-center gap-2 mt-0.5 mb-2">
+              <span className="text-[11px] sm:text-[11.5px] font-bold text-[#1e3a8a]">
+                {parulExp.role}
+              </span>
+              <span className="px-2 py-0.5 rounded bg-blue-50 border border-blue-200/80 text-[#1d4ed8] text-[9px] font-bold uppercase tracking-wide">
+                {parulExp.badge}
+              </span>
+            </div>
+
+            <ul className="list-disc list-outside pl-4 space-y-1.5 text-[10.5px] sm:text-[11px] leading-[1.52] text-slate-700">
+              {parulExp.bulletPoints.map((bullet, idx) => (
+                <li key={idx}>{bullet}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {/* Sofcon India Pvt. Ltd. */}
+        {sofconExp && (
+          <div className="pt-2 border-t border-slate-200/80">
+            <div className="flex flex-wrap justify-between items-baseline gap-x-2 gap-y-0.5">
+              <div className="text-xs sm:text-[13px]">
+                <strong className="font-extrabold text-slate-950">{sofconExp.company}</strong>
+                <span className="text-slate-600 font-normal"> — {sofconExp.location}</span>
+              </div>
+              <span className="text-[10.5px] sm:text-[11px] font-semibold text-slate-700">
+                {sofconExp.period}
+              </span>
+            </div>
+
+            <p className="text-[11px] sm:text-[11.5px] font-bold text-[#1e3a8a] mt-0.5 mb-2">
+              {sofconExp.role.replace('–', '|')}
             </p>
 
-            <ul className="list-disc list-outside pl-4 text-xs sm:text-[12.5px] space-y-1.5 leading-relaxed text-slate-800">
-              {parulExp.bulletPoints.map((bullet, idx) => {
-                const parts = bullet.split(':');
-                if (parts.length > 1) {
-                  return (
-                    <li key={idx} className="text-justify">
-                      <strong className="text-slate-950">{parts[0]}:</strong>{parts.slice(1).join(':')}
-                    </li>
-                  );
-                }
+            <ul className="list-disc list-outside pl-4 space-y-1.5 text-[10.5px] sm:text-[11px] leading-[1.52] text-slate-700">
+              {sofconExp.bulletPoints.map((bullet, idx) => {
+                const colonIdx = bullet.indexOf(':');
+                const hasPrefix = colonIdx > 0 && colonIdx < 32;
                 return (
-                  <li key={idx} className="text-justify">{bullet}</li>
+                  <li key={idx}>
+                    {hasPrefix ? (
+                      <>
+                        <strong className="text-slate-900 font-bold">
+                          {bullet.slice(0, colonIdx + 1)}
+                        </strong>
+                        {bullet.slice(colonIdx + 1)}
+                      </>
+                    ) : (
+                      bullet
+                    )}
+                  </li>
                 );
               })}
             </ul>
-
-            <div className="pt-2.5 mt-2.5 text-xs font-mono text-slate-700 border-t border-slate-200 flex items-center justify-between">
-              <span>
-                <strong className="text-slate-950">Key Technologies: </strong>
-                {parulExp.technologies.join(' • ')}
-              </span>
-              <span className="text-sky-800 font-bold">150K+ Records Reconciled</span>
-            </div>
           </div>
-        </section>
-      )}
+        )}
+      </section>
 
       {/* Page 1 Footer */}
-      <div className="pt-2 text-xs mt-auto text-right font-mono text-slate-400 border-t border-slate-200 flex justify-between">
-        <span>Tushar Sharma • Executive Curriculum Vitae</span>
+      <footer className="pt-2.5 mt-auto border-t border-slate-200 flex items-center justify-between text-[10px] text-slate-400">
+        <span>{PERSONAL_INFO.name} • Curriculum Vitae</span>
         <span>Page 1 of 2</span>
-      </div>
+      </footer>
     </div>
   );
 
-  // Render Page 2 Content
+  // Page 2 — Exact replica of uploaded CV Page 2
   const renderPage2 = () => (
-    <div className={`resume-page-content ${mode === 'print' ? 'print-page page-2' : ''} flex flex-col justify-start`}>
-      {renderHeader(2)}
+    <div
+      className={`resume-page-content ${
+        isPrint ? 'print-page page-2' : 'min-h-[268mm]'
+      } flex flex-col justify-start text-slate-900 bg-white`}
+    >
+      {/* Compact Page 2 Header */}
+      <header className="flex flex-wrap items-baseline justify-between gap-2 pb-3 mb-5 border-b border-slate-200">
+        <span className="text-base sm:text-lg font-black tracking-tight text-slate-950">
+          {PERSONAL_INFO.name}
+        </span>
+        <span className="text-[10.5px] sm:text-[11.5px] font-bold text-[#1e3a8a]">
+          {PERSONAL_INFO.headline}
+        </span>
+      </header>
 
-      {/* Secondary Experience: Sofcon India */}
-      {sofconExp && (
-        <section className="mb-3.5 avoid-break">
-          <div className="flex items-center gap-2 border-b border-slate-300 pb-1 mb-1.5">
-            <div className="w-2 h-4 bg-sky-700 rounded-xs" />
-            <h2 className="text-xs sm:text-sm font-black uppercase tracking-wider text-slate-950">
-              Career History — Center Head & Operations Governance
-            </h2>
-            <span className="text-xs px-2 py-0.5 font-mono font-bold text-slate-700 ml-auto bg-slate-100 rounded border border-slate-300">
-              {sofconExp.period}
-            </span>
-          </div>
+      {/* Core Competencies & Technical Skills */}
+      <section className="mb-6 avoid-break">
+        {renderSectionHeading(
+          <CheckCircle2 className="w-3.5 h-3.5 text-[#1d4ed8] shrink-0" />,
+          'Core Competencies & Technical Skills'
+        )}
 
-          <div className="p-3.5 sm:p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <div className="flex justify-between items-baseline mb-1.5">
-              <div>
-                <h3 className="text-sm sm:text-base font-black text-slate-950">
-                  {sofconExp.role}
+        <div className={`grid gap-3 ${isPrint ? 'grid-cols-2' : 'grid-cols-1 sm:grid-cols-2'}`}>
+          {SKILL_CATEGORIES.map((category) => (
+            <div
+              key={category.id}
+              className="rounded-md border border-slate-200 border-t-2 border-t-[#1d4ed8] bg-white p-3.5"
+            >
+              <div className="flex items-center gap-2 mb-2.5">
+                {skillIcons[category.id]}
+                <h3 className="text-[10.5px] font-extrabold uppercase tracking-[0.05em] text-slate-950">
+                  {category.title}
                 </h3>
-                <span className="text-xs sm:text-sm font-bold text-sky-900">
-                  {sofconExp.company}
-                </span>
-                <span className="text-xs text-slate-600"> — India</span>
               </div>
-              <span className="text-xs px-2 py-0.5 font-mono font-bold bg-slate-200 text-slate-800 rounded">
-                National Governance
-              </span>
-            </div>
 
-            <p className="text-xs sm:text-[13px] mb-2 pl-2.5 text-slate-600 italic border-l-2 border-slate-400">
-              {sofconExp.summary}
-            </p>
-
-            <ul className="list-disc list-outside pl-4 text-xs sm:text-[12.5px] space-y-1.5 leading-relaxed text-slate-800">
-              {sofconExp.bulletPoints.map((bullet, idx) => (
-                <li key={idx} className="text-justify">{bullet}</li>
-              ))}
-            </ul>
-
-            <div className="pt-2.5 mt-2.5 text-xs font-mono text-slate-700 border-t border-slate-200 flex items-center justify-between">
-              <span>
-                <strong className="text-slate-950">Core Competencies: </strong>
-                {sofconExp.technologies.join(' • ')}
-              </span>
-              <span className="text-emerald-800 font-bold">100% SOP Audit Cleared</span>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Key Project Architectures & Analytics Platforms */}
-      <section className="mb-3.5 avoid-break">
-        <div className="flex items-center gap-2 border-b border-slate-300 pb-1 mb-1.5">
-          <div className="w-2 h-4 bg-sky-700 rounded-xs" />
-          <h2 className="text-xs sm:text-sm font-black uppercase tracking-wider text-slate-950">
-            Key Project Architectures & Analytical Platforms
-          </h2>
-          <span className="text-xs font-mono text-slate-500 ml-auto">Executive Systems</span>
-        </div>
-
-        <div className="space-y-2.5 text-xs">
-          {PROJECTS.map((proj) => (
-            <div key={proj.id} className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-              <div className="flex justify-between items-baseline mb-1">
-                <span className="font-black text-slate-950 text-xs sm:text-sm">
-                  {proj.title}
-                </span>
-                <div className="flex items-center gap-1">
-                  <span className="text-[10px] px-1.5 py-0.5 font-mono font-bold text-sky-900 bg-sky-100 border border-sky-200 rounded-xs uppercase">
-                    {proj.category}
+              <div className="flex flex-wrap gap-1.5">
+                {category.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="px-2.5 py-1 rounded border border-slate-200/90 bg-slate-50/80 text-slate-800 text-[10px] sm:text-[10.5px] font-semibold"
+                  >
+                    {skill}
                   </span>
-                </div>
-              </div>
-
-              <p className="text-slate-700 text-xs sm:text-[12px] leading-relaxed text-justify">
-                <strong>Solution: </strong>{proj.tagline} {proj.impact}
-              </p>
-
-              <div className="text-xs mt-1.5 pt-1.5 font-mono text-slate-600 flex justify-between border-t border-slate-200">
-                <span>
-                  <strong className="text-slate-950">Metrics: </strong>
-                  {proj.metrics.map((m) => `${m.label}: ${m.value}`).join(' • ')}
-                </span>
-                <span>
-                  <strong className="text-slate-950">Stack: </strong>
-                  {proj.technologies.slice(0, 4).join(', ')}
-                </span>
+                ))}
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Education & Verified Industry Credentials */}
-      <section className="mb-3 avoid-break">
-        <div className="flex items-center gap-2 border-b border-slate-300 pb-1 mb-1.5">
-          <div className="w-2 h-4 bg-sky-700 rounded-xs" />
-          <h2 className="text-xs sm:text-sm font-black uppercase tracking-wider text-slate-950">
-            Education & Verified Industry Credentials
-          </h2>
-        </div>
+      {/* Education */}
+      <section className="mb-6 avoid-break">
+        {renderSectionHeading(
+          <GraduationCap className="w-3.5 h-3.5 text-[#1d4ed8] shrink-0" />,
+          'Education'
+        )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
-          {/* Education */}
-          <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-            <h3 className="font-bold text-slate-950 uppercase tracking-wider text-xs mb-1.5 flex items-center gap-1.5">
-              <GraduationCap className="w-4 h-4 text-sky-700" />
-              Academic Degrees
-            </h3>
-            {EDUCATION.map((edu) => (
-              <div key={edu.degree} className="mb-2 pb-1.5 last:mb-0 border-b border-slate-200 last:border-b-0">
-                <p className="font-bold text-slate-950 text-xs sm:text-[13px]">{edu.degree}</p>
-                <p className="text-sky-900 text-xs font-medium">{edu.institution} ({edu.year})</p>
-                <p className="text-slate-600 text-xs">{edu.description}</p>
+        <div className="space-y-3">
+          {EDUCATION.map((edu) => (
+            <div
+              key={edu.degree}
+              className="rounded-md border border-slate-200 bg-white px-4 py-3.5 flex flex-col sm:flex-row sm:items-start justify-between gap-1.5"
+            >
+              <div>
+                <p className="text-xs sm:text-[13px] font-extrabold text-slate-950">
+                  {edu.degree}
+                </p>
+                <p className="text-[10.5px] sm:text-[11px] text-slate-600 mt-0.5">
+                  {edu.institution} • {edu.location}
+                </p>
               </div>
-            ))}
-          </div>
-
-          {/* Certifications */}
-          <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-            <h3 className="font-bold text-slate-950 uppercase tracking-wider text-xs mb-1.5 flex items-center gap-1.5">
-              <Award className="w-4 h-4 text-sky-700" />
-              Industry Certifications
-            </h3>
-            {CERTIFICATIONS.map((cert) => (
-              <div key={cert.title} className="mb-2 pb-1.5 last:mb-0 border-b border-slate-200 last:border-b-0">
-                <div className="flex justify-between items-baseline">
-                  <p className="font-bold text-slate-950 text-xs sm:text-[13px]">{cert.title}</p>
-                  <span className="text-[10px] px-1.5 py-0.5 font-mono font-bold bg-sky-100 text-sky-900 border border-sky-300 rounded-xs">
-                    {cert.badge}
-                  </span>
-                </div>
-                <p className="text-sky-900 text-xs font-medium">{cert.issuer}</p>
-                <p className="text-slate-600 text-xs">{cert.description}</p>
-              </div>
-            ))}
-          </div>
+              <span className="text-[10.5px] sm:text-[11px] font-semibold text-slate-700 shrink-0">
+                {edu.year}
+              </span>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* Endorsement & Core Competency Tagline */}
-      <div className="p-2.5 text-xs sm:text-[12.5px] rounded-lg bg-gradient-to-r from-slate-100 to-sky-50 border border-slate-300 text-slate-800 text-center font-medium avoid-break">
-        <strong>Strategic Leadership Focus: </strong> CRM Operations • High-Volume Data Reconciliation • Executive Scorecards • Process Optimization • Cross-Functional Team Governance
-      </div>
+      {/* Certifications */}
+      <section className="mb-4 avoid-break">
+        {renderSectionHeading(
+          <Award className="w-3.5 h-3.5 text-[#1d4ed8] shrink-0" />,
+          'Certifications'
+        )}
+
+        <div className="space-y-3">
+          {CERTIFICATIONS.map((cert) => (
+            <div
+              key={cert.title}
+              className="rounded-md border border-slate-200 border-l-[3px] border-l-[#1d4ed8] bg-white px-4 py-3.5"
+            >
+              <p className="text-xs sm:text-[13px] font-extrabold text-slate-950">
+                {cert.title}
+              </p>
+              <p className="text-[10.5px] sm:text-[11px] font-bold text-[#1e3a8a] mt-0.5">
+                {cert.issuer}
+              </p>
+              <p className="text-[10.5px] sm:text-[11px] text-slate-600 leading-relaxed mt-1">
+                {cert.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       {/* Page 2 Footer */}
-      <div className="pt-2 text-xs mt-auto text-right font-mono text-slate-400 border-t border-slate-200 flex justify-between">
-        <span>Tushar Sharma • Executive Curriculum Vitae • Verified & ATS-Optimized</span>
+      <footer className="pt-2.5 mt-auto border-t border-slate-200 flex items-center justify-between text-[10px] text-slate-400">
+        <span>{PERSONAL_INFO.name} • Curriculum Vitae</span>
         <span>Page 2 of 2</span>
-      </div>
+      </footer>
     </div>
   );
 
-  // In Preview mode, render either specific page or both
   if (mode === 'preview') {
     if (pageNumber === 1) return renderPage1();
     if (pageNumber === 2) return renderPage2();
@@ -398,7 +403,6 @@ export function PrintResume({ mode = 'print', pageNumber }: PrintResumeProps) {
     );
   }
 
-  // In Print mode, render both pages with strict print classes
   return (
     <div className="bg-white text-slate-900 font-sans w-full max-w-[210mm] mx-auto text-left leading-normal">
       {renderPage1()}
@@ -406,4 +410,5 @@ export function PrintResume({ mode = 'print', pageNumber }: PrintResumeProps) {
     </div>
   );
 }
+
 export default PrintResume;

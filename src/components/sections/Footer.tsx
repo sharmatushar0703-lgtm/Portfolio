@@ -8,7 +8,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative z-10 py-8 pb-[max(2rem,env(safe-area-inset-bottom))] bg-[#030712]/90 border-t border-slate-800/80 text-xs text-slate-400 w-full backdrop-blur-md">
+    <footer className="relative z-10 py-8 pb-[max(2rem,env(safe-area-inset-bottom))] bg-[#030712]/95 border-t border-slate-800/80 text-xs text-slate-400 w-full">
       <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
           <span className="font-bold text-slate-200">{PERSONAL_INFO.name}</span>

@@ -10,7 +10,6 @@ import { Footer } from '@/components/sections/Footer';
 import { PrintResume } from '@/components/print/PrintResume';
 import { ResumeModal } from '@/components/print/ResumeModal';
 import { AmbientBackdrop } from '@/components/ui/AmbientBackdrop';
-import { CursorGlow } from '@/components/ui/CursorGlow';
 import type { TargetRole } from '@/data/portfolioData';
 
 export function App() {
@@ -36,7 +35,6 @@ export function App() {
       {/* Main Interactive Web Application */}
       <div className="print:hidden relative min-h-dvh bg-[#030712] text-slate-100 selection:bg-cyan-500 selection:text-black overflow-x-clip">
         <AmbientBackdrop />
-        <CursorGlow />
 
         <div className="relative z-10">
           <Navbar onOpenResume={() => setIsResumeOpen(true)} />

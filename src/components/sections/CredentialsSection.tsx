@@ -10,8 +10,12 @@ export function CredentialsSection() {
       id="credentials"
       className="py-20 sm:py-28 relative w-full overflow-x-clip border-t border-slate-800/70"
     >
-      {/* Ambient background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[340px] bg-cyan-500/8 blur-[150px] pointer-events-none rounded-full" />
+      {/* Lightweight radial glow */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{ background: 'radial-gradient(560px 300px at 50% 50%, rgba(6, 182, 212, 0.08), transparent 70%)' }}
+        aria-hidden="true"
+      />
 
       <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 space-y-12 sm:space-y-14 relative z-10">
         {/* Header */}

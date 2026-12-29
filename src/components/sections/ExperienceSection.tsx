@@ -25,8 +25,12 @@ export function ExperienceSection({ selectedRole }: ExperienceSectionProps) {
 
   return (
     <section id="experience" className="py-20 sm:py-28 relative w-full overflow-x-clip border-t border-slate-800/70">
-      {/* Subtle Ambient Glow */}
-      <div className="absolute top-1/3 right-10 w-[520px] h-[320px] bg-cyan-500/8 blur-[150px] pointer-events-none rounded-full" />
+      {/* Lightweight radial glow */}
+      <div
+        className="absolute top-1/4 right-0 w-[520px] h-[420px] pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(6, 182, 212, 0.08), transparent 70%)' }}
+        aria-hidden="true"
+      />
 
       <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 space-y-12 sm:space-y-16 relative z-10">
         {/* Header */}

@@ -42,8 +42,12 @@ export function HeroSection({ onOpenResume, selectedRole, onSelectRole }: HeroSe
       id="about"
       className="pt-20 sm:pt-24 lg:pt-24 pb-12 sm:pb-18 relative overflow-x-clip w-full"
     >
-      {/* Subtle 3D Constellation Background Glow */}
-      <div className="absolute top-12 right-[12%] w-[460px] h-[460px] bg-cyan-500/12 blur-[140px] pointer-events-none rounded-full" />
+      {/* Lightweight radial glow (no blur() filter!) */}
+      <div
+        className="absolute top-0 right-0 w-[620px] h-[520px] pointer-events-none"
+        style={{ background: 'radial-gradient(circle at 65% 30%, rgba(6, 182, 212, 0.14), transparent 68%)' }}
+        aria-hidden="true"
+      />
 
       <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
@@ -229,7 +233,7 @@ export function HeroSection({ onOpenResume, selectedRole, onSelectRole }: HeroSe
             transition={{ duration: 0.6, delay: 0.16 }}
             className="lg:col-span-5 relative w-full flex flex-col items-center"
           >
-            <div className="relative w-full max-w-[540px] h-[250px] sm:h-[340px] lg:h-[350px] rounded-3xl border border-cyan-500/20 bg-slate-950/55 backdrop-blur-md shadow-2xl shadow-cyan-500/10 overflow-hidden">
+            <div className="relative w-full max-w-[540px] h-[250px] sm:h-[340px] lg:h-[350px] rounded-3xl border border-cyan-500/20 bg-slate-950/80 shadow-2xl shadow-cyan-500/10 overflow-hidden">
               {/* Subtle corner HUD brackets */}
               <div className="pointer-events-none absolute top-3 left-3 w-4 h-4 border-t border-l border-cyan-400/50 rounded-tl-sm z-20" />
               <div className="pointer-events-none absolute top-3 right-3 w-4 h-4 border-t border-r border-cyan-400/50 rounded-tr-sm z-20" />

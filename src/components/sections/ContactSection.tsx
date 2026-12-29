@@ -74,9 +74,15 @@ export function ContactSection() {
       id="contact"
       className="py-20 sm:py-28 relative border-t border-slate-800/80 bg-slate-950/50 w-full overflow-x-clip"
     >
-      {/* Ambient Background Glows */}
-      <div className="absolute top-1/4 left-1/3 w-[560px] h-[340px] bg-emerald-500/8 blur-[160px] pointer-events-none rounded-full" />
-      <div className="absolute bottom-1/4 right-1/4 w-[480px] h-[320px] bg-cyan-500/10 blur-[160px] pointer-events-none rounded-full" />
+      {/* Lightweight radial glows */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(520px 340px at 30% 25%, rgba(16, 185, 129, 0.08), transparent 70%), radial-gradient(480px 320px at 78% 78%, rgba(6, 182, 212, 0.09), transparent 70%)',
+        }}
+        aria-hidden="true"
+      />
 
       <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 md:px-8 space-y-12 sm:space-y-14 relative z-10">
         {/* Section Header */}

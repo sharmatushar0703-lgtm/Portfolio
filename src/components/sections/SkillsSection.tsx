@@ -45,9 +45,15 @@ export function SkillsSection({ selectedRole, onClearRole }: SkillsSectionProps)
       id="skills"
       className="py-20 sm:py-28 relative border-t border-slate-800/80 w-full overflow-x-clip"
     >
-      {/* Ambient Glows */}
-      <div className="absolute top-1/2 left-1/4 w-[500px] h-[300px] bg-cyan-500/8 blur-[150px] pointer-events-none rounded-full" />
-      <div className="absolute bottom-10 right-1/4 w-[420px] h-[250px] bg-indigo-500/8 blur-[150px] pointer-events-none rounded-full" />
+      {/* Lightweight radial glow */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(480px 300px at 22% 50%, rgba(6, 182, 212, 0.08), transparent 70%), radial-gradient(440px 280px at 78% 80%, rgba(99, 102, 241, 0.08), transparent 70%)',
+        }}
+        aria-hidden="true"
+      />
 
       <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 space-y-10 sm:space-y-12 relative z-10">
         {/* Header */}
@@ -75,7 +81,7 @@ export function SkillsSection({ selectedRole, onClearRole }: SkillsSectionProps)
           <div
             role="tablist"
             aria-label="Filter skill categories"
-            className="inline-flex flex-wrap items-center justify-center gap-1 p-1.5 rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-md"
+            className="inline-flex flex-wrap items-center justify-center gap-1 p-1.5 rounded-2xl bg-slate-900/90 border border-slate-800"
           >
             {FILTER_TABS.map((tab) => {
               const isActive = activeFilter === tab.id;

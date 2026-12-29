@@ -72,10 +72,10 @@ export function Navbar({ onOpenResume }: NavbarProps) {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 pt-[env(safe-area-inset-top)] transition-all duration-300 screen-only ${
+      className={`fixed top-0 left-0 right-0 z-50 pt-[env(safe-area-inset-top)] transition-colors duration-200 screen-only ${
         scrolled
-          ? 'bg-[#030712]/88 backdrop-blur-2xl border-b border-cyan-500/15 shadow-lg shadow-black/40'
-          : 'bg-[#030712]/70 backdrop-blur-xl border-b border-slate-800/60'
+          ? 'bg-[#030712]/94 backdrop-blur-md border-b border-cyan-500/20 shadow-lg shadow-black/40'
+          : 'bg-[#030712]/85 backdrop-blur-sm border-b border-slate-800/60'
       }`}
     >
       {/* Thin Top Cyan Scroll-Progress Bar */}
@@ -104,7 +104,7 @@ export function Navbar({ onOpenResume }: NavbarProps) {
         {/* Desktop Navigation with Active Section Indicator */}
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-1 bg-slate-900/75 p-1 rounded-full border border-slate-800/90 backdrop-blur-md"
+          className="hidden lg:flex items-center gap-1 bg-slate-900/85 p-1 rounded-full border border-slate-800/90"
         >
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.id;
